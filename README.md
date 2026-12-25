@@ -1,0 +1,11 @@
+# Zvanični zadatak 2 – Docker (spajanje pojmova)
+
+ITEH P3, zadatak 6 iz zbirke. Projekat, zahteve i skriptu za proveru objavili su profesori za vežbanje. Ovde je samo pripremljen za rad: `backend/Dockerfile` je prazan, a `compose.yaml` se pravi.
+
+```bash
+git clone https://github.com/aleksawashere/p3-zadatak06-pojmovi.git
+```
+
+- Tekst zadatka: [ZADATAK.md](ZADATAK.md)
+- Provera iz foldera projekta: `sudo ./checkit-g4.sh <username>`
+- Rešenje: grana `resenje`. Pogledati ga tek posle samostalnog rada.
