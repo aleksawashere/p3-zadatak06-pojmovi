@@ -1,0 +1,56 @@
+name: pg20220043-projekat
+
+services:
+  backend:
+    image: pg20220043-backend
+    container_name: pg20220043-server
+    env_file:
+      - ./env/backend.env
+    ports:
+      - "4000:3000"
+    networks:
+      - pg20220043-mreza
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: pg20220043-app
+    env_file:
+      - ./env/frontend.env
+    ports:
+      - "5000:8080"
+    networks:
+      - pg20220043-mreza
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  database:
+    image: postgres:17
+    container_name: pg20220043-baza
+    env_file:
+      - ./env/database.env
+    networks:
+      - pg20220043-mreza
+    volumes:
+      - pg20220043-postgres-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d games"]
+      interval: 10s
+      timeout: 10s
+      retries: 6
+
+networks:
+  pg20220043-mreza:
+    name: pg20220043-mreza
+
+volumes:
+  pg20220043-postgres-data:
